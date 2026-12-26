@@ -1,0 +1,50 @@
+/* 1em is 1% of the envelope's width, so every size inside scales with it. */
+.lf {
+  --w: 340px;
+  position: relative;
+  flex: none;
+  width: var(--w);
+  height: calc(var(--w) * .66667);
+  font-size: calc(var(--w) / 100);
+  line-height: 1.2;
+  perspective: 280em;
+  user-select: none;
+}
+.lf[data-size="sm"] { --w: 160px; }
+.lf[data-size="hero"] { --w: var(--hero, min(540px, 84vw)); }
+
+.lf-scene { position: absolute; inset: 0; transform-style: preserve-3d; }
+.lf-fill { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.lf-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.lf-clip { overflow: hidden; }
+.lf-piece { position: absolute; }
+.lf-closure { transition: opacity .25s; }
+.lf[data-drawn="false"] .lf-closure { opacity: 0; }
+
+.lf-flap { position: absolute; inset: 0; transform-style: preserve-3d; }
+.lf-face { position: absolute; inset: 0; backface-visibility: hidden; }
+/* Faces the other way without mirroring the paper's outline. */
+.lf-face-back { transform: scaleZ(-1); }
+
+.lf-ground { position: absolute; inset: 12% 3% -3%; border-radius: 6em; background: #0000006b; filter: blur(3.6em); }
+
+.lf-note { position: absolute; left: 7%; right: 7%; top: 4%; height: 92%; }
+.lf-letter { position: absolute; inset: 0; padding: 1.5em; border-radius: .5em; background-size: 116% auto; box-shadow: 0 0 0 .12em #0000001f, 0 .5em 2em #0003; }
+.lf-letter-page { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: 3.2em 3em 2em; border-radius: .2em; background-size: 50em; box-shadow: 0 0 .5em #0003; text-align: center; }
+.lf-letter p { margin: 0; }
+.lf-greeting { line-height: 1.05; white-space: nowrap; }
+.lf-amount { margin-top: .16em !important; font-size: 15em; line-height: 1; font-variant-numeric: tabular-nums; }
+.lf-words { margin-top: auto; color: #2b1a1c; font-family: var(--font-figtree), sans-serif; font-size: max(3em, 12px); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.lf-from { opacity: .78; }
+
+.lf-peel { perspective: 90em; }
+.lf-strip { position: absolute; left: 0; width: 100%; transform-origin: 50% 0; transform-style: preserve-3d; }
+.lf-strip-face { position: absolute; inset: 0; backface-visibility: hidden; }
+.lf-strip-back { transform: scaleZ(-1); background: linear-gradient(#e9e4da, #cfc8ba); }
+
+.lf-strip-shadow { position: absolute; left: 2%; right: 2%; top: 2%; height: 13%; background: #0005; filter: blur(1em); }
+.lf-ball-shadow { position: absolute; left: 31%; top: 86%; width: 38%; height: 14%; border-radius: 50%; background: radial-gradient(closest-side, #0009, #0000); }
+.lf-offstage { position: absolute; width: 0; height: 0; overflow: hidden; visibility: hidden; }
+
+.lf-confetti { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.lf-confetti svg { position: absolute; left: 0; top: 0; width: 4em; height: 4em; }

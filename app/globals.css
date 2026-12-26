@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+/* Registered so the browser can blend one theme's colours into the next. */
+@property --bar { syntax: "<color>"; inherits: true; initial-value: #fffdfb; }
+@property --ink { syntax: "<color>"; inherits: true; initial-value: #43202b; }
+@property --button { syntax: "<color>"; inherits: true; initial-value: #96364f; }
+@property --button-ink { syntax: "<color>"; inherits: true; initial-value: #ffffff; }
+
+@theme inline {
+  --color-bar: var(--bar);
+  --color-ink: var(--ink);
+  --color-button: var(--button);
+  --color-button-ink: var(--button-ink);
+  --font-sans: var(--font-figtree), system-ui, sans-serif;
+  --font-mono: var(--font-plex), ui-monospace, monospace;
+}
+
+html { color-scheme: light; }
+body { margin: 0; min-height: 100dvh; overflow-x: clip; font-family: var(--font-figtree), system-ui, sans-serif; line-height: 1.5; }
+button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; border-radius: 4px; }
+
+.site {
+  position: relative;
+  isolation: isolate;
+  min-height: 100dvh;
+  background: var(--bar);
+  color: var(--ink);
+  transition: --bar .8s, --ink .8s, --button .8s, --button-ink .8s;
+}
+.site[data-calm="true"] { transition: none; }
+
+.wall { position: fixed; inset: 0; z-index: -1; overflow: hidden; }
+.wall-layer { position: absolute; inset: 0; background: center / cover; }
+
+.display { font-family: var(--display); font-weight: var(--display-weight); }
+
+.headline { perspective: 500px; }
+.headline-letter { display: inline-block; white-space: pre; }
+.headline[data-phase="out"] .headline-letter { animation: letter-out .19s calc(var(--i) * 3ms) both; }
+.headline[data-phase="in"] .headline-letter { animation: letter-in .38s calc(var(--i) * 12ms) cubic-bezier(.2, .9, .3, 1.2) backwards; }
+@keyframes letter-out { to { transform: rotateX(90deg); opacity: 0; } }
+@keyframes letter-in { from { transform: rotateX(-90deg); opacity: 0; } }
+
+.pick { width: 74px; flex: none; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.15; }
+.pick-art { display: block; width: 74px; height: 50px; margin-bottom: 7px; overflow: visible; filter: drop-shadow(0 3px 4px #0004); transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
+.pick:hover .pick-art, .pick[aria-pressed="true"] .pick-art { transform: translateY(-6px) rotate(-3deg) scale(1.06); }
+.pick[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .site, .pick-art { transition: none; }
+}
