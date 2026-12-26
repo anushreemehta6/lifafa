@@ -4,6 +4,7 @@ import { useId, type ReactNode } from "react";
 import { useArt } from "@/lib/patterns/art";
 import { RIBBON_BOXES, type RibbonPiece } from "@/lib/patterns/ribbon";
 import { SEAL_SIZE } from "@/lib/patterns/seal";
+import { hexToRgb } from "@/lib/patterns/canvas";
 import type { Closure, Pattern, Theme } from "@/lib/themes";
 import { BACK_PANEL, bodyFor, TOP_FLAPS } from "./shapes";
 
@@ -17,6 +18,12 @@ interface SheetProps {
   /** Bare paper left around the print, in envelope units. */
   margin?: number;
   children?: ReactNode;
+}
+
+/** A lit paper edge. The same white would look like chalk on dark paper. */
+function edgeLight(paper: string): number {
+  const [r, g, b] = hexToRgb(paper);
+  return 0.1 + 0.28 * ((r * 0.3 + g * 0.59 + b * 0.11) / 255);
 }
 
 /** One piece of paper: colour, print, tooth, and a lit edge that gives it thickness. */
@@ -43,7 +50,7 @@ export function Sheet({ outline, paper, print, margin = 0, children }: SheetProp
         )}
         {children}
         <path d={outline} fill="none" stroke="#000" strokeOpacity=".16" strokeWidth="2.4" />
-        <path d={outline} fill="none" stroke="#fff" strokeOpacity=".34" strokeWidth="2.6" transform="translate(0 1.6)" />
+        <path d={outline} fill="none" stroke="#fff" strokeOpacity={edgeLight(paper)} strokeWidth="2.4" transform="translate(0 1.6)" />
       </g>
     </g>
   );

@@ -42,7 +42,7 @@ button { cursor: pointer; -webkit-tap-highlight-color: transparent; }
 @keyframes letter-out { to { transform: rotateX(90deg); opacity: 0; } }
 @keyframes letter-in { from { transform: rotateX(-90deg); opacity: 0; } }
 
-.pick { width: 74px; flex: none; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.15; }
+.pick { display: flex; flex-direction: column; align-items: center; justify-content: flex-start; width: 74px; flex: none; text-align: center; font-size: 13px; font-weight: 500; line-height: 1.15; }
 .pick-art { display: block; width: 74px; height: 50px; margin-bottom: 7px; overflow: visible; filter: drop-shadow(0 3px 4px #0004); transition: transform .35s cubic-bezier(.22, .8, .24, 1); }
 .pick:hover .pick-art, .pick[aria-pressed="true"] .pick-art { transform: translateY(-6px) rotate(-3deg) scale(1.06); }
 .pick[aria-pressed="true"] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }

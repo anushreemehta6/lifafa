@@ -218,7 +218,6 @@ function fans(ctx: Ctx, p: Extract<Pattern, { kind: "fans" }>): void {
     ctx.arc(x, y, p.size * 0.26, 0, PI * 2);
     ctx.fill();
   });
-  linen(ctx, 3000);
 }
 
 function gingham(ctx: Ctx, p: Extract<Pattern, { kind: "gingham" }>): void {

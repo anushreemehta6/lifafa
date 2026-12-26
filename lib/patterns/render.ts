@@ -19,7 +19,7 @@ export function renderArt(art: Art): Promise<Blob> {
       // Satin is all soft light, so it needs far fewer pixels than the patterns with hard edges.
       return toBlob(drawPattern(art.pattern, art.pattern.kind === "satin" ? 0.75 : 1.3), "image/jpeg");
     case "thumbnail":
-      return toBlob(drawPattern(art.pattern, 0.25), "image/jpeg");
+      return toBlob(drawPattern(art.pattern, 0.35), "image/jpeg");
     case "lining":
       return toBlob(drawPattern(art.pattern, 0.9), "image/jpeg");
     case "grain":

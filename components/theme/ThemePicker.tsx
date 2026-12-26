@@ -41,7 +41,9 @@ function Choice({ theme }: { theme: Theme }) {
     >
       <svg className="pick-art" viewBox="0 0 600 405" aria-hidden>
         <rect width="600" height="405" fill={theme.colors.bar} />
-        {wall && <image href={wall} width="600" height="405" preserveAspectRatio="xMidYMid slice" />}
+        <svg width="600" height="405">
+          {wall && <image href={wall} x="-190" y="-130" width="980" height="690" preserveAspectRatio="xMidYMid slice" />}
+        </svg>
         <path d={TOP_FLAPS[theme.flap]} fill={theme.paper} stroke="#0004" strokeWidth="5" />
       </svg>
       {theme.name}

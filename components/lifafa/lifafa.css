@@ -33,8 +33,8 @@
 .lf-letter-page { position: relative; display: flex; flex-direction: column; align-items: center; height: 100%; padding: 3.2em 3em 2em; border-radius: .2em; background-size: 50em; box-shadow: 0 0 .5em #0003; text-align: center; }
 .lf-letter p { margin: 0; }
 .lf-greeting { line-height: 1.05; white-space: nowrap; }
-.lf-amount { margin-top: .16em !important; font-size: 15em; line-height: 1; font-variant-numeric: tabular-nums; }
-.lf-words { margin-top: auto; color: #2b1a1c; font-family: var(--font-figtree), sans-serif; font-size: max(3em, 12px); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
+.lf-amount { margin-top: .14em !important; font-size: 16em; line-height: 1; font-variant-numeric: tabular-nums; }
+.lf-words { margin-block: auto; color: #2b1a1c; font-family: var(--font-figtree), sans-serif; font-size: max(3em, 12px); font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
 .lf-from { opacity: .78; }
 
 .lf-peel { perspective: 90em; }
