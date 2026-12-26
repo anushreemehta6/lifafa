@@ -1,0 +1,84 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../lib/db/generated"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Envelope {
+  id           String   @id @default(cuid())
+  slug         String   @unique
+  chainId      Int
+  address      String   @unique
+  ownerAddress String              // public address only, never the key
+  salt         String
+  shareAmount  String              // base units, as text
+  shares       Int
+  expiry       DateTime
+  design       String
+  fromName     String?
+  message      String?
+  status       EnvelopeStatus @default(DRAFT)
+  showProof    Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  claims       Claim[]
+  swaps        Swap[]
+  receipts     Receipt[]
+}
+enum EnvelopeStatus {
+  DRAFT
+  AWAITING_ZEC
+  SWAPPING
+  READY
+  EMPTY
+  EXPIRED
+  RETURNED
+  FAILED
+}
+
+model Claim {
+  id           String  @id @default(cuid())
+  envelopeId   String
+  envelope     Envelope @relation(fields: [envelopeId], references: [id])
+  claimantHash String
+  recipient    String
+  status       ClaimStatus @default(RESERVED)
+  txHash       String? @unique
+  createdAt    DateTime @default(now())
+  @@unique([envelopeId, claimantHash])
+  @@unique([envelopeId, recipient])
+}
+enum ClaimStatus {
+  RESERVED
+  SENT
+  CONFIRMED
+  FAILED
+}
+
+model Swap {
+  id             String @id @default(cuid())
+  envelopeId     String
+  envelope       Envelope @relation(fields: [envelopeId], references: [id])
+  direction      String              // IN or OUT
+  depositAddress String @unique
+  quote          Json                // keep the signed quote for disputes
+  status         String
+  simulated      Boolean @default(false)
+  updatedAt      DateTime @updatedAt
+}
+
+model Receipt {
+  id         String  @id @default(cuid())
+  envelopeId String
+  envelope   Envelope @relation(fields: [envelopeId], references: [id])
+  kind       String               // ZEC_IN SWAP FUND CREATE CLAIM RETURN ZEC_OUT
+  chain      String               // zcash near bsc bsc-testnet
+  txHash     String
+  explorerUrl String
+  isPublic   Boolean
+  amount     String?
+  createdAt  DateTime @default(now())
+  @@unique([chain, txHash, kind])
+}

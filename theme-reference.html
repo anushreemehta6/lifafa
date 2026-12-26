@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en" data-look="birthday"><head><meta charset="utf-8">
+<title>Lifafa theme preview</title>
+<meta name="claude:search" content="Interactive preview of the Lifafa gift envelope website. Hover over or tap one of seven small envelopes (Birthday, Valentine, Christmas, Halloween, Wedding, Party, Just because) and the background pattern, colours, fonts and envelope change smoothly. Tap the large envelope to seal or open it. A stationery style theme switcher with patterned wallpaper, ribbon bows and wax seals.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Berkshire+Swash&family=Figtree:wght@400;500;600&family=Grenze+Gotisch:wght@600&family=Italiana&family=Pinyon+Script&family=Playfair+Display:wght@700&family=Shrikhand&display=swap">
+<style>
+/* Registered so the browser can blend one theme's colours into the next */
+@property --bar{syntax:'<color>';inherits:true;initial-value:#fffdf9}
+@property --ink{syntax:'<color>';inherits:true;initial-value:#3a1420}
+@property --btn{syntax:'<color>';inherits:true;initial-value:#8f2f49}
+@property --btnink{syntax:'<color>';inherits:true;initial-value:#fff}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0;color-scheme:light}
+body{--ease:cubic-bezier(.22,.8,.24,1);display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:100dvh;overflow-x:clip;background:var(--bar);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;transition:--bar .8s,--ink .8s,--btn .8s,--btnink .8s}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--ink);outline-offset:4px;border-radius:6px}
+</style></head><body>
+
+<style>
+#wall,#wall div{position:fixed;inset:0;z-index:-1;background:center/cover}
+#wall div{position:absolute;z-index:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px max(4vw,16px)}
+header span{white-space:nowrap;background:var(--bar);color:var(--ink);padding:7px 18px;box-shadow:0 3px 10px #0003;font-weight:500}
+.logo{font:var(--dw) 25px/1.25 var(--display)!important}
+</style>
+<div id="wall"></div>
+<header><span class="logo">Lifafa</span><span>Sample money</span></header>
+
+<style>
+main{perspective:1700px;display:grid;place-items:end center;padding:0 16px 30px}
+#env{--w:min(540px,84vw,calc((100dvh - 350px)*.94));width:var(--w);height:calc(var(--w)*.6667);position:relative;perspective:1500px;display:block;margin-top:calc(var(--w)*.43);font-size:calc(var(--w)/100);transform-style:preserve-3d}
+#env svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+.drop{position:absolute;inset:6% 2% -3%;background:#0007;filter:blur(20px);border-radius:12px}
+.letter{position:absolute;left:7%;right:7%;top:5%;height:91%;background:#fffefa;box-shadow:0 -2px 12px #0003;border-radius:3px;color:#2b1a1c;text-align:center;padding:3.8em 2em 0;transform:translateY(-37%);transition:transform .75s var(--ease) .3s;z-index:3}
+.letter b{display:block;font:var(--dw) calc(1em*var(--ds))/1.02 var(--display);color:var(--say)}
+.letter i{display:block;font:500 max(2.7em,13px)/1.35 Figtree,sans-serif;margin-top:.55em}
+.pocket{z-index:4}
+.flap{position:absolute;inset:0;transform-origin:50% 0;transform:rotateX(180deg);transform-style:preserve-3d;z-index:2;transition:transform .7s cubic-bezier(.45,.05,.3,1),z-index 0s .35s}
+.flap svg{backface-visibility:hidden}.flap .in{transform:rotateX(180deg) scaleY(-1) rotate(0)}
+.tie{position:absolute;inset:0;z-index:6;pointer-events:none}
+.band,.knot{transform-box:fill-box}
+.band{transform:scaleX(0);transform-origin:50% 50%;transition:transform .4s var(--ease)}
+.knot{opacity:0;transform:scale(.3) rotate(-25deg);transform-origin:50% 50%;transition:transform .4s,opacity .2s}
+.shut .letter{transform:none;transition-delay:0s}
+.shut .flap{transform:rotateX(0);z-index:5;transition-delay:.55s,.9s}
+.shut .band{transform:none;transition-delay:1.15s}
+.shut .knot{opacity:1;transform:none;transition:transform .55s cubic-bezier(.3,1.7,.5,1) 1.35s,opacity .15s 1.35s}
+.bit{position:fixed;width:22px;height:22px;pointer-events:none;z-index:20;left:0;top:0}
+</style>
+<main><button id="env" aria-label="Seal or open the envelope"></button></main>
+
+<style>
+footer{background:var(--bar);padding:22px max(4vw,16px) 20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 40px;align-items:center;box-shadow:0 -8px 30px #0003}
+h1{font:var(--dw) clamp(30px,calc(1.55vw + 1.3vw*var(--hs)),46px)/1.08 var(--display);margin:0 0 4px;perspective:500px}
+h1 span{display:inline-block;white-space:pre}
+footer p{margin:0 0 12px;max-width:46ch}
+#go{background:var(--btn);color:var(--btnink);font-weight:600;padding:12px 26px;min-height:46px;border-radius:3px}
+#pick{display:flex;gap:16px;overflow-x:auto;padding:16px 6px 4px;scrollbar-width:none}
+#pick button{flex:none;width:82px;text-align:center;font-size:14px;font-weight:500;line-height:1.2}
+#pick svg{display:block;width:82px;height:56px;margin-bottom:8px;overflow:visible;filter:drop-shadow(0 3px 4px #0004);transition:transform .35s var(--ease)}
+#pick button:hover svg,#pick [aria-pressed=true] svg{transform:translateY(-8px) rotate(-3deg) scale(1.06)}
+#pick [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+@media(max-width:1080px){footer{grid-template-columns:minmax(0,1fr)}#pick{order:-1;margin:-8px -10px 0;gap:12px}#env{--w:min(540px,84vw,calc((100dvh - 440px)*.94))}}
+@media(max-width:1080px) and (min-width:640px){#pick{justify-content:center}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition-duration:.01s!important;transition-delay:0s!important}}
+</style>
+<footer><div><h1 aria-live="polite"></h1><p>Put USDT in an envelope and share one link. Friends open it and claim. They never see your wallet.</p><button id="go">Seal the envelope</button></div><div id="pick" role="group" aria-label="Choose a theme"></div></footer>
+
+<script>{
+const $=s=>document.querySelector(s),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,W=1280,H=900,S=Math.sin;
+
+/* ---------- Patterns. All drawn by code, so they stay sharp and are our own. ---------- */
+const hex=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16));
+const make=draw=>{const c=document.createElement('canvas');c.width=W;c.height=H;draw(c.getContext('2d'));return c.toDataURL('image/jpeg',.92)};
+// Two flat colours split where f(x,y) crosses zero, with smooth edges
+const split=(a,b,f)=>make(g=>{const A=hex(a),B=hex(b),im=g.createImageData(W,H),d=im.data;for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4){const v=f(x,y),e=Math.abs(f(x+1,y)-v)+Math.abs(f(x,y+1)-v)+1e-4,t=Math.min(1,Math.max(0,.5+v/e)),n=(Math.random()-.5)*5;for(let k=0;k<3;k++)d[i+k]=A[k]+(B[k]-A[k])*t+n;d[i+3]=255}g.putImageData(im,0,0)});
+const wavy=(a,b,p=104)=>split(a,b,(x,y)=>S((x+15*S(y*.043)+5*S(y*.017+1))*6.283/p));
+const groovy=(a,b)=>split(a,b,(x,y)=>S(6.6*(S(x*.0062+1.3*S(y*.0056))+S(y*.0073+1.2*S(x*.0058+1)))+.6)-.2);
+const checker=(a,b)=>split(a,b,(x,y)=>S((x+70*S(y*.0068)+26*S(x*.006))*Math.PI/128)*S((y+48*S(x*.0056+.6)+20*S(y*.007))*Math.PI/128));
+const heart=(g,x,y,s,c)=>{g.save();g.translate(x,y);g.scale(s,s);g.fillStyle=c;g.beginPath();g.moveTo(0,10);g.bezierCurveTo(-5,5,-11,1,-11,-5);g.bezierCurveTo(-11,-11,-3,-12,0,-6);g.bezierCurveTo(3,-12,11,-11,11,-5);g.bezierCurveTo(11,1,5,5,0,10);g.fill();g.restore()};
+const hearts=(bg,c,s=1.75,p=96)=>make(g=>{g.fillStyle=bg;g.fillRect(0,0,W,H);for(let i=0;i<9000;i++){g.fillStyle=Math.random()<.5?'#0000000b':'#ffffff22';Math.random()<.5?g.fillRect(Math.random()*W,Math.random()*H|0,60,1):g.fillRect(Math.random()*W|0,Math.random()*H,1,60)}for(let r=0,y=40;y<H+40;y+=p*.66,r++)for(let x=r%2?p/2:0;x<W+40;x+=p)heart(g,x+24,y,s,c)});
+const satin=()=>make(g=>{const im=g.createImageData(W,H),d=im.data;for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4){const q=x*.0042+y*.0031,v=S(q*1.5+1.9*S(x*.0024-y*.0038)+1)+.55*S(q*3.1+2.2*S(y*.0045+x*.001)),n=((x+y)%3?0:-3)+(Math.random()-.5)*5,l=229+15*v+n;d[i]=l+6;d[i+1]=l-5;d[i+2]=l;d[i+3]=255}g.putImageData(im,0,0)});
+const lotus=(g,x,y,s)=>{g.save();g.translate(x,y);g.scale(s,s);const P=(a,l,w,c1,c2)=>{g.save();g.rotate(a);const f=g.createLinearGradient(0,0,0,-l);f.addColorStop(0,c1);f.addColorStop(1,c2);g.fillStyle=f;g.strokeStyle='#c4666d66';g.beginPath();g.moveTo(0,0);g.bezierCurveTo(-w,-l*.3,-w*.8,-l*.75,0,-l);g.bezierCurveTo(w*.8,-l*.75,w,-l*.3,0,0);g.fill();g.stroke();g.restore()};
+ [-.42,.42,0].forEach(a=>P(a,104,27,'#f7c9c0','#e98d92'));[-1.25,1.25,-.85,.85].forEach(a=>P(a,96,24,'#fbdcd2','#ee9c9e'));g.fillStyle='#e8b93f';g.beginPath();g.ellipse(0,-34,15,11,0,0,7);g.fill();[-1.05,1.05,-.6,.6,0].forEach(a=>P(a,62,22,'#fff0e8','#f4b3af'));g.restore()};
+const pond=()=>make(g=>{g.fillStyle='#24492f';g.fillRect(0,0,W,H);g.strokeStyle='#8fb38a40';g.lineWidth=1.6;for(const k of[1,-1])for(let o=-H;o<W+H;o+=74){g.beginPath();for(let t=0;t<=H;t+=6){const x=o+k*t+(k<0?H*0:0)+7*S(t*.085);t?g.lineTo(x,t):g.moveTo(x,t)}g.stroke()}
+ const leaf=(x,y,r,c)=>{g.fillStyle=c;g.beginPath();g.ellipse(x,y,r,r*.42,-.1,.25,6.1);g.lineTo(x,y);g.fill();g.strokeStyle='#cfe0b033';g.beginPath();for(let a=0;a<6;a++){g.moveTo(x,y);g.lineTo(x+r*.85*Math.cos(a),y+r*.34*S(a))}g.stroke()};
+ const stem=(x,y,h,s)=>{g.strokeStyle='#6f8f55';g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+10,y-h/2,x,y-h);g.stroke();lotus(g,x,y-h,s)};
+ for(const[X,m]of[[0,1],[W,-1]]){leaf(X+m*40,610,120,'#35663f');stem(X+m*70,640,150,.75);stem(X+m*210,660,70,1.15);leaf(X+m*180,670,130,'#3f7547');leaf(X+m*330,690,90,'#2f5c39');stem(X+m*330,690,60,.6)}});
+const stripes=()=>split('#dba89a','#c9706c',(x,y)=>S((y+3*S(x*.02))*6.283/40));
+const grain=(()=>{const c=document.createElement('canvas');c.width=c.height=420;const g=c.getContext('2d'),n=[],N=420,im=g.createImageData(N,N);for(let i=0;i<N*N;i++)n[i]=Math.random();for(let p=0;p<2;p++)for(let i=0;i<N*N;i++)n[i]=(n[i]+n[(i+1)%(N*N)]+n[(i+N)%(N*N)]+n[(i+N+1)%(N*N)])/4;for(let i=0;i<N*N;i++){const v=(n[i]-n[(i+2*N+2)%(N*N)])*5;im.data[i*4]=im.data[i*4+1]=im.data[i*4+2]=v>0?255:0;im.data[i*4+3]=Math.min(26,Math.abs(v)*22)}g.putImageData(im,0,0);return c.toDataURL()})();
+
+/* ---------- Envelope parts ---------- */
+const flaps={
+ diagonal:'M0 0H600V70L36 262Q0 274 0 240Z',
+ point:'M0 0H600L326 238Q300 260 274 238Z',
+ round:'M0 0H600C596 150 450 252 300 252C150 252 4 150 0 0Z',
+ bat:'M0 0H600L572 92Q528 66 492 134Q440 104 398 188Q346 166 300 258Q254 166 202 188Q160 104 108 134Q72 66 28 92Z',
+ scallop:'M0 0H600C592 112 474 96 396 146C348 176 326 190 300 238C274 190 252 176 204 146C126 96 8 112 0 0Z',
+ square:'M0 0H600L494 186Q486 200 468 200H132Q114 200 106 186Z'};
+const bow=(c,d,l)=>`<g class="band"><rect x="0" y="212" width="600" height="46" fill="${c}" opacity=".82"/><path d="M0 214H600M0 256H600" stroke="${d}" stroke-width="4"/></g><g class="knot" fill="${c}" stroke="${d}" stroke-width="4" stroke-linejoin="round" fill-opacity=".84"><path d="M298 238C250 270 214 330 196 372L238 356L252 384C276 330 296 280 304 244Z"/><path d="M302 238C336 280 366 320 412 350L404 312L442 312C396 286 340 250 306 232Z"/><path d="M300 234C262 168 190 140 156 168C126 194 146 262 196 266C240 268 280 250 300 234Z"/><path d="M300 234C338 168 410 140 444 168C474 194 454 262 404 266C360 268 320 250 300 234Z"/><path d="M296 232C256 206 206 188 178 204C190 232 250 244 296 234Z" fill="${l}" fill-opacity=".55" stroke-width="2"/><path d="M304 232C344 206 394 188 422 204C410 232 350 244 304 234Z" fill="${l}" fill-opacity=".55" stroke-width="2"/><rect x="279" y="212" width="42" height="46" rx="14" fill-opacity="1"/><path d="M290 218Q286 236 291 252M309 218Q314 236 308 252" fill="none" stroke-width="2"/></g>`;
+const wax=(c,d,l,mark)=>`<g class="knot"><path d="M300 178C326 172 348 184 358 204C372 224 364 250 354 268C342 288 318 294 298 292C274 296 252 284 243 264C230 246 236 220 246 204C256 184 278 176 300 178Z" fill="${d}" transform="translate(2 6)" opacity=".5"/><path d="M300 178C326 172 348 184 358 204C372 224 364 250 354 268C342 288 318 294 298 292C274 296 252 284 243 264C230 246 236 220 246 204C256 184 278 176 300 178Z" fill="${c}"/><circle cx="300" cy="235" r="41" fill="${d}"/><circle cx="300" cy="237" r="40" fill="${c}"/><path d="M256 210C266 190 286 184 306 186" fill="none" stroke="${l}" stroke-width="6" stroke-linecap="round" opacity=".7"/><g fill="${l}">${mark}</g></g>`;
+const daisy=(p,m)=>`<g class="knot">${[...Array(9)].map((_,i)=>`<ellipse cx="300" cy="192" rx="19" ry="33" fill="${p}" stroke="#0002" transform="rotate(${i*40} 300 235)"/>`).join('')}<circle cx="300" cy="235" r="23" fill="${m}"/></g>`;
+const mk={heart:'<path d="M300 262C288 250 272 242 272 226C272 210 292 206 300 221C308 206 328 210 328 226C328 242 312 250 300 262Z"/>',moon:'<path d="M312 208A28 28 0 1 0 328 250A24 24 0 0 1 312 208Z"/>'};
+
+/* ---------- Themes. To add one: copy a line, change it. ---------- */
+const T=[
+{id:'birthday',name:'Birthday',say:'Make a wish',head:'A little birthday money',wall:satin,liner:()=>hearts('#f8e4e6','#d78a9b',1.1,60),paper:'#f8f5f0',flap:'diagonal',tie:bow('#dd9dab','#a24a5e','#fbe3e8'),font:"'Pinyon Script',cursive",dw:400,ds:13,hs:1.5,bar:'#fffdfb',ink:'#43202b',btn:'#96364f',btnink:'#fff',bit:'<path d="M2 4C10 0 20 6 20 14C12 18 4 14 2 4Z" fill="#dd8fa1"/>'},
+{id:'valentine',name:'Valentine',say:'Be mine',head:'For someone you like',wall:()=>hearts('#ece6db','#9b0a12'),liner:()=>hearts('#a10d18','#f4b6c0',1.1,60),paper:'#f3b3bf',flap:'point',tie:wax('#a50f1b','#6d0710','#f3949c',mk.heart),font:"'Playfair Display',serif",dw:700,ds:12,hs:1,bar:'#fbf4ea',ink:'#5b0a12',btn:'#a10d18',btnink:'#fff',bit:'<path d="M11 20C6 15 0 12 0 6C0 0 8-1 11 5C14-1 22 0 22 6C22 12 16 15 11 20Z" fill="#c81a2b"/>'},
+{id:'christmas',name:'Christmas',say:'Merry & bright',head:'Tuck some under the tree',wall:()=>wavy('#f4e8d0','#4b8344'),liner:()=>wavy('#fff6e6','#c4192d',60),paper:'#b81428',flap:'round',tie:bow('#f6e7c8','#c79a45','#fffaf0'),font:"'Berkshire Swash',serif",dw:400,ds:10.5,hs:1,bar:'#fdf5e6',ink:'#1f3f1e',btn:'#b81428',btnink:'#fff',bit:'<circle cx="11" cy="11" r="6" fill="#fff"/>'},
+{id:'halloween',name:'Halloween',say:'Trick or treat',head:'Treats for the whole coven',wall:()=>groovy('#e8691b','#2a1133'),liner:()=>checker('#f28a2e','#2a1133'),paper:'#5b2a78',flap:'bat',tie:wax('#ef7a1c','#9c4205','#ffd9a0',mk.moon),font:"'Grenze Gotisch',serif",dw:600,ds:13,hs:1.35,bar:'#23102b',ink:'#fbe3c2',btn:'#ef7a1c',btnink:'#23102b',bit:'<path d="M0 6Q4 4 7 9Q8 5 9 5L11 7L13 5Q14 5 15 9Q18 4 22 6Q19 9 18 14Q13 12 11 17Q9 12 4 14Q3 9 0 6Z" fill="#1b0a22"/>'},
+{id:'wedding',name:'Wedding',say:'To you both',head:'With love, to the couple',wall:pond,liner:stripes,paper:'#dfe0c0',flap:'scallop',pocket:stripes,tie:wax('#c99a3c','#8a6219','#fbe9b4',mk.heart),font:"Italiana,serif",dw:400,ds:12.5,hs:1.15,bar:'#f3f1de',ink:'#20402a',btn:'#24492f',btnink:'#fff',bit:'<path d="M2 4C10 0 20 6 20 14C12 18 4 14 2 4Z" fill="#f3b1ac"/>'},
+{id:'party',name:'Party',say:'Drinks on me',head:'Get this party paid',wall:()=>checker('#f5a3b4','#a80c1e'),liner:()=>groovy('#ffd45e','#fdeb9b'),paper:'#ffd04a',flap:'square',tie:daisy('#fff','#a80c1e'),font:"'Bagel Fat One',system-ui",dw:400,ds:10.5,hs:.95,bar:'#fff0f1',ink:'#8a0918',btn:'#a80c1e',btnink:'#fff',bit:'<rect x="4" y="4" width="13" height="13" fill="#ffd04a"/>'},
+{id:'because',name:'Just because',say:'You rule',head:'No reason. Just money.',wall:()=>groovy('#ffd35c','#fdec9c'),liner:()=>wavy('#f6ead0','#548a48',60),paper:'#fff8e8',flap:'point',tie:daisy('#f58a3c','#7a3208'),font:"Shrikhand,serif",dw:400,ds:12.5,hs:1,bar:'#fffaea',ink:'#5c2a06',btn:'#c8500f',btnink:'#fff',bit:'<circle cx="11" cy="11" r="7" fill="#f58a3c"/>'}];
+const art={},pic=(t,k)=>art[t.id+k]??=t[k]?.()||'';
+
+let uid=0;
+const sheet=(d,fill,img,extra='')=>{const i='c'+uid++;return`<clipPath id="${i}"><path d="${d}"/></clipPath><path d="${d}" fill="${fill}"/><g clip-path="url(#${i})">${img?`<image href="${img}" x="0" y="0" width="600" height="422" preserveAspectRatio="xMidYMid slice"/>`:''}<image href="${grain}" width="420" height="420"/><image href="${grain}" x="420" width="420" height="420"/>${extra}</g>`};
+const svg=(c,b)=>`<svg class="${c}" viewBox="0 0 600 400" aria-hidden="true">${b}</svg>`;
+const envelope=t=>{const F=flaps[t.flap],box='M8 0H592Q600 0 600 8V392Q600 400 592 400H8Q0 400 0 392V8Q0 0 8 0Z',P=t.pocket?pic(t,'pocket'):'';
+ return`<div class="drop"></div>${svg('',sheet(box,t.paper,pic(t,'liner'),'<rect width="600" height="400" fill="#0002"/>'))}
+ <div class="letter"><b>${t.say}</b><i>$25 for 25 friends</i></div>
+ ${t.flap=='diagonal'?svg('pocket',sheet('M0 62H600V392Q600 400 592 400H8Q0 400 0 392Z',t.paper,P,'<path d="M0 62H600" stroke="#0003" stroke-width="3"/>')):svg('pocket',sheet('M0 6L286 196Q300 205 314 196L600 6V392Q600 400 592 400H8Q0 400 0 392Z',t.paper,P,'<path d="M0 0L300 206L0 400Z" fill="#0000000d"/><path d="M600 0L300 206L600 400Z" fill="#00000012"/><path d="M-4 404L276 190Q300 172 324 190L604 404Z" fill="#ffffff1f" stroke="#0003" stroke-width="1.5"/>'))}
+ <div class="flap">${svg('',`<path d="${F}" fill="#0004" transform="translate(0 7)"/>`+sheet(F,t.paper,'',`<path d="${F}" fill="none" stroke="#0000002e" stroke-width="3"/>`))}${svg('in',sheet(F,t.paper,pic(t,'liner'),`<path d="${F}" fill="none" stroke="${t.paper}" stroke-width="22"/>`))}</div>
+ ${svg('tie',t.tie)}`};
+
+/* ---------- Switching ---------- */
+const root=document.documentElement,env=$('#env'),wall=$('#wall'),h1=$('h1');let now,shut=false,turn=0;
+const title=t=>h1.innerHTML=t.head.split(' ').map(w=>`<span>${[...w].map(c=>`<span>${c}</span>`).join('')}</span>`).join(' ');
+const vars=t=>{const s=root.style;for(const k of['bar','ink','btn','btnink'])document.body.style.setProperty('--'+k,t[k]);s.setProperty('--display',t.font);s.setProperty('--dw',t.dw);s.setProperty('--ds',t.ds);s.setProperty('--hs',t.hs);s.setProperty('--say',t.id=='halloween'?'#5b2a78':t.btn)};
+const show=(t,from)=>{if(t===now)return;const first=!now,me=++turn;now=t;root.dataset.look=t.id;
+ document.querySelectorAll('#pick button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id==t.id));
+ const d=document.createElement('div');d.style.backgroundImage=`url(${pic(t,'wall')})`;wall.append(d);
+ if(first||calm){vars(t);title(t);env.innerHTML=envelope(t);while(wall.children.length>1)wall.firstChild.remove();return}
+ // 1. The new wallpaper opens like a circle from the envelope you pointed at
+ const r=from.getBoundingClientRect(),at=`${r.x+r.width/2}px ${r.y+r.height/3}px`;
+ d.animate([{clipPath:`circle(0 at ${at})`},{clipPath:`circle(${Math.hypot(innerWidth,innerHeight)}px at ${at})`}],{duration:950,easing:'cubic-bezier(.5,0,.2,1)'}).onfinish=()=>{while(wall.firstChild&&wall.firstChild!==d&&wall.contains(d))wall.firstChild.remove()};
+ // 2. The envelope turns over and comes back in new paper
+ const go={duration:240,easing:'ease-in',fill:'forwards'},back={duration:480,easing:'cubic-bezier(.2,.9,.3,1.15)'};
+ env.getAnimations().forEach(a=>a.cancel());
+ const out=env.animate([{transform:'none'},{transform:'rotateY(88deg) scale(.94)'}],go);
+ // 3. Each letter of the headline flips to the new font
+ h1.querySelectorAll('span>span').forEach((c,i)=>c.animate([{transform:'none',opacity:1},{transform:'rotateX(90deg)',opacity:0}],{duration:190,delay:i*5,fill:'both'}));
+ setTimeout(()=>{if(me!==turn)return;vars(t);title(t);env.innerHTML=envelope(t);out.cancel();env.animate([{transform:'rotateY(-88deg) scale(.94)'},{transform:'none'}],back);
+  h1.querySelectorAll('span>span').forEach((c,i)=>c.animate([{transform:'rotateX(-90deg)',opacity:0},{transform:'none',opacity:1}],{duration:380,delay:i*14,fill:'backwards',easing:'cubic-bezier(.2,.9,.3,1.2)'}))},290)};
+const toggle=()=>{shut=!shut;env.classList.toggle('shut',shut);$('#go').textContent=shut?'Open the envelope':'Seal the envelope';if(shut||calm)return;
+ const r=env.getBoundingClientRect();setTimeout(()=>{for(let i=0;i<22;i++){const b=document.createElement('div');b.className='bit';b.innerHTML=`<svg viewBox="0 0 22 22">${now.bit}</svg>`;document.body.append(b);const x=r.x+r.width*(.2+.6*Math.random()),y=r.y,dx=(Math.random()-.5)*r.width*1.1,up=120+Math.random()*190,a=Math.random()*700-350;
+  b.animate([{transform:`translate(${x}px,${y}px) scale(.3)`,opacity:1},{transform:`translate(${x+dx*.7}px,${y-up}px) rotate(${a/2}deg)`,opacity:1,offset:.35,easing:'ease-in'},{transform:`translate(${x+dx}px,${y+r.height}px) rotate(${a}deg)`,opacity:0}],{duration:1500+Math.random()*900,easing:'ease-out'}).onfinish=()=>b.remove()}},380)};
+
+const pick=$('#pick');
+pick.innerHTML=T.map(t=>`<button data-id="${t.id}" aria-pressed="false"></button>`).join('');
+const paint=t=>{const b=pick.querySelector(`[data-id=${t.id}]`);b.innerHTML=`<svg viewBox="0 0 600 410" aria-hidden="true"><image href="${pic(t,'wall')}" width="600" height="410" preserveAspectRatio="xMidYMid slice"/><path d="${flaps[t.flap]}" fill="${t.paper}" stroke="#0004" stroke-width="5"/></svg>${t.name}`};
+let dwell;
+T.forEach(t=>{const b=pick.querySelector(`[data-id=${t.id}]`);
+ b.addEventListener('pointerenter',e=>{if(e.pointerType=='mouse'){clearTimeout(dwell);dwell=setTimeout(()=>show(t,b),90)}});
+ b.addEventListener('pointerleave',()=>clearTimeout(dwell));
+ b.addEventListener('focus',()=>show(t,b));b.addEventListener('click',()=>show(t,b))});
+// The envelope leans a little towards the mouse
+if(!calm)addEventListener('pointermove',e=>{if(e.pointerType=='mouse')env.style.transform=`rotateY(${(e.clientX/innerWidth-.5)*14}deg) rotateX(${(.5-e.clientY/innerHeight)*8}deg)`});
+env.addEventListener('click',toggle);$('#go').addEventListener('click',toggle);
+show(T[0]);paint(T[0]);
+// Draw the other themes one at a time so the page never freezes
+let q=1;const next=()=>{if(q>=T.length)return;const t=T[q++];paint(t);pic(t,'liner');setTimeout(next,20)};setTimeout(next,60);
+}</script>
+</body></html>
